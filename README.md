@@ -59,6 +59,39 @@ RewriteEngine On
 RewriteRule ^derlem(/.*)?$ - [L]
 ```
 
+### 4. Otomatik yükleme (GitHub Actions → FTP)
+
+`main` dalına yapılan her gönderimde (push) dosyalar FTP ile sunucuya yüklenir (`.github/workflows/deploy.yml`). Actions sekmesindeki **Run workflow** düğmesiyle elle de çalıştırabilirsiniz.
+
+GitHub'da depo → **Settings → Secrets and variables → Actions**:
+
+**Secrets** (gizli, zorunlu):
+
+| Ad | Örnek |
+| --- | --- |
+| `FTP_SERVER` | `ftp.internetsihirbazi.com` |
+| `FTP_USERNAME` | FTP kullanıcı adı |
+| `FTP_PASSWORD` | FTP şifresi |
+
+**Variables** (gizli değil, isteğe bağlı):
+
+| Ad | Varsayılan | Açıklama |
+| --- | --- | --- |
+| `SPOTIFY_CLIENT_ID` | — | Yüklenen `config.js`'e yazılır |
+| `GOOGLE_CLIENT_ID` | — | Yüklenen `config.js`'e yazılır |
+| `REDIRECT_URI` | — | Örn. `https://www.internetsihirbazi.com/derlem/` |
+| `FTP_SERVER_DIR` | `public_html/derlem/` | FTP girişine göre hedef klasör, sonunda `/` olmalı |
+| `FTP_PROTOCOL` | `ftps` | Sunucu FTPS desteklemiyorsa `ftp` |
+| `FTP_PORT` | `21` | |
+
+Komut satırından da girebilirsiniz (şifre sorulur, ekrana yazılmaz):
+
+```bash
+gh secret set FTP_PASSWORD
+```
+
+Secret'lar tanımlı değilse iş akışı hata vermez, yalnızca yüklemeyi atlar.
+
 ## Yerel test
 
 ```bash

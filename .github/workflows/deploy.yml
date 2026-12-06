@@ -1,0 +1,64 @@
+name: Siteye yükle
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: deploy
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Ayarları kontrol et
+        id: check
+        env:
+          FTP_SERVER: ${{ secrets.FTP_SERVER }}
+        run: |
+          if [ -z "$FTP_SERVER" ]; then
+            echo "::warning::FTP_SERVER, FTP_USERNAME ve FTP_PASSWORD secret'ları tanımlı değil; yükleme atlandı. README'deki 'Otomatik yükleme' bölümüne bakın."
+            echo "ready=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "ready=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Yüklenecek dosyaları hazırla
+        if: steps.check.outputs.ready == 'true'
+        env:
+          SPOTIFY_CLIENT_ID: ${{ vars.SPOTIFY_CLIENT_ID }}
+          GOOGLE_CLIENT_ID: ${{ vars.GOOGLE_CLIENT_ID }}
+          REDIRECT_URI: ${{ vars.REDIRECT_URI }}
+        run: |
+          mkdir dist
+          cp index.html style.css app.js config.js dist/
+          # Client ID'ler gizli değildir; repo değişkeni (Variables) olarak tanımlıysa config.js'e yazılır.
+          python3 - <<'PY'
+          import os, re
+          path = "dist/config.js"
+          src = open(path, encoding="utf-8").read()
+          for key, env in (("spotifyClientId", "SPOTIFY_CLIENT_ID"),
+                           ("googleClientId", "GOOGLE_CLIENT_ID"),
+                           ("redirectUri", "REDIRECT_URI")):
+              val = os.environ.get(env, "").strip()
+              if val:
+                  src = re.sub(rf'({key}:\s*)"[^"]*"', lambda m: m.group(1) + '"' + val.replace('"', '') + '"', src)
+          open(path, "w", encoding="utf-8").write(src)
+          PY
+          grep -E 'ClientId|redirectUri' dist/config.js
+
+      - name: FTP ile yükle
+        if: steps.check.outputs.ready == 'true'
+        uses: SamKirkland/FTP-Deploy-Action@v4.3.5
+        with:
+          server: ${{ secrets.FTP_SERVER }}
+          username: ${{ secrets.FTP_USERNAME }}
+          password: ${{ secrets.FTP_PASSWORD }}
+          protocol: ${{ vars.FTP_PROTOCOL || 'ftps' }}
+          port: ${{ vars.FTP_PORT || 21 }}
+          local-dir: ./dist/
+          server-dir: ${{ vars.FTP_SERVER_DIR || 'public_html/derlem/' }}
