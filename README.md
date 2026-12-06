@@ -1,0 +1,69 @@
+# Derlem
+
+Spotify çalma listelerinizi yedekleyen ve YouTube'a taşıyan, tamamen tarayıcıda çalışan küçük bir web uygulaması.
+
+- Spotify hesabıyla giriş (PKCE, istemci sırrı gerekmez)
+- Bütün listeler ve **Beğenilen Şarkılar** tek ekranda
+- Seçili listeleri **JSON** veya **CSV** olarak indirme (şarkı, sanatçı, albüm, süre, ISRC, Spotify bağlantısı, YouTube arama bağlantısı)
+- Her şarkı için "YouTube'da ara" bağlantısı
+- İsteğe bağlı: listeyi YouTube hesabınızda **özel bir çalma listesi** olarak yeniden oluşturma. Kota dolarsa ilerleme kaydedilir, ertesi gün kaldığı yerden devam edilir.
+
+Derlem müzik dosyası indirmez. Yalnızca liste bilgilerini dışa aktarır ve eşleştirir.
+
+## Dosyalar
+
+| Dosya | Açıklama |
+| --- | --- |
+| `index.html` | Sayfa |
+| `style.css` | Görünüm (açık/koyu tema) |
+| `app.js` | Spotify, dışa aktarma ve YouTube mantığı |
+| `config.js` | Client ID'ler ve yönlendirme adresi |
+
+Derleme adımı yoktur. Dosyaları olduğu gibi herhangi bir statik sunucuya yüklemek yeterlidir.
+
+## Kurulum
+
+### 1. Spotify uygulaması
+
+1. <https://developer.spotify.com/dashboard> → **Create app**
+2. **Redirect URI** olarak sayfanın tam adresini girin. Sondaki `/` dahil birebir aynı olmalı:
+   - Canlı: `https://internetsihirbazi.com/derlem/`
+   - Yerel test: `http://127.0.0.1:8000/` (Spotify `localhost` kabul etmiyor, `127.0.0.1` kullanın)
+3. API olarak **Web API**'yi seçin.
+4. **Client ID**'yi `config.js` içindeki `spotifyClientId` alanına yazın.
+
+> Spotify uygulamaları geliştirme modunda (development mode) başlar. Bu modda yalnızca panelde **User Management** bölümüne eklediğiniz hesaplar giriş yapabilir. Herkese açmak için Spotify'a genişletilmiş erişim (extended quota) başvurusu gerekir.
+
+### 2. YouTube (isteğe bağlı)
+
+1. <https://console.cloud.google.com/> → yeni proje → **YouTube Data API v3**'ü etkinleştirin.
+2. **OAuth consent screen**'i yapılandırın. Test aşamasında kendi Google hesabınızı *test user* olarak ekleyin.
+3. **Credentials → Create credentials → OAuth client ID → Web application**
+   - *Authorized JavaScript origins*: `https://internetsihirbazi.com` (yerel test için `http://127.0.0.1:8000`)
+4. Client ID'yi `config.js` içindeki `googleClientId` alanına yazın.
+
+**Kota notu:** YouTube Data API'nin günlük varsayılan kotası 10.000 birimdir. Bir arama 100, listeye bir ekleme 50 birim harcar. Bu da günde yaklaşık **65 şarkı** eder. Derlem ilerlemeyi tarayıcıda saklar; kota dolunca ertesi gün aynı düğmeyle kaldığı yerden devam edersiniz. Daha yüksek kota için Google'a başvurabilirsiniz.
+
+### 3. Yayınlama: internetsihirbazi.com/derlem
+
+1. `index.html`, `style.css`, `app.js`, `config.js` dosyalarını sunucudaki `derlem/` klasörüne yükleyin (FTP, cPanel Dosya Yöneticisi vb.).
+2. Adresin `https://internetsihirbazi.com/derlem/` olarak açıldığını kontrol edin. Spotify'daki Redirect URI ile aynı olmalı.
+3. Kullanıcılar adresi sonunda `/` olmadan açabiliyorsa `config.js` içinde `redirectUri: "https://internetsihirbazi.com/derlem/"` değerini açıkça yazın.
+
+HTTPS zorunludur (Spotify ve Google yönlendirmeleri için).
+
+## Yerel test
+
+```bash
+python3 -m http.server 8000 --bind 127.0.0.1
+```
+
+Ardından `http://127.0.0.1:8000/` adresini açın.
+
+## Gizlilik
+
+Bütün işlemler kullanıcının tarayıcısında yapılır. Erişim anahtarları ve YouTube aktarım ilerlemesi yalnızca tarayıcının `localStorage` alanında tutulur, hiçbir sunucuya gönderilmez. **Çıkış** düğmesi Spotify oturumunu siler.
+
+## Lisans
+
+MIT

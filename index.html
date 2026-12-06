@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Derlem</title>
+  <meta name="description" content="Spotify çalma listelerinizi yedekleyin, dışa aktarın ve YouTube'a taşıyın.">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="top">
+    <div class="wrap top-inner">
+      <div class="brand">
+        <span class="logo" aria-hidden="true">◆</span>
+        <span>Derlem</span>
+      </div>
+      <div id="user" class="user" hidden>
+        <span id="user-name"></span>
+        <button id="logout" class="btn ghost small" type="button">Çıkış</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section id="config-missing" class="card notice" hidden>
+      <h2>Kurulum gerekli</h2>
+      <p><code>config.js</code> dosyasına Spotify <strong>Client ID</strong> değerini girin. Ayrıntılar README dosyasında.</p>
+    </section>
+
+    <section id="welcome" class="hero" hidden>
+      <h1>Çalma listeleriniz, sizin elinizde.</h1>
+      <p class="lead">Spotify hesabınızla giriş yapın. Bütün listelerinizi JSON veya CSV olarak yedekleyin, isterseniz YouTube hesabınızda aynı listeleri oluşturun.</p>
+      <button id="login" class="btn primary" type="button">Spotify ile giriş yap</button>
+      <div id="welcome-status" class="status" role="status" aria-live="polite"></div>
+      <p class="fine">Veriler yalnızca tarayıcınızda işlenir; herhangi bir sunucuya gönderilmez. Müzik dosyası indirilmez.</p>
+    </section>
+
+    <section id="app" hidden>
+      <div class="toolbar">
+        <label class="check">
+          <input type="checkbox" id="select-all">
+          <span>Tümünü seç</span>
+        </label>
+        <span id="count" class="muted"></span>
+        <div class="spacer"></div>
+        <button id="export-json" class="btn" type="button" disabled>JSON indir</button>
+        <button id="export-csv" class="btn" type="button" disabled>CSV indir</button>
+      </div>
+
+      <div id="status" class="status" role="status" aria-live="polite"></div>
+
+      <ul id="playlists" class="list"></ul>
+    </section>
+  </main>
+
+  <dialog id="detail">
+    <div class="dialog-head">
+      <h2 id="detail-title"></h2>
+      <button class="btn ghost small" type="button" data-close>Kapat</button>
+    </div>
+    <div id="detail-actions" class="dialog-actions"></div>
+    <div id="detail-progress" class="status"></div>
+    <ol id="detail-tracks" class="tracks"></ol>
+  </dialog>
+
+  <footer class="wrap foot">
+    <a href="https://github.com/fatih-bykl/derlem">GitHub</a>
+  </footer>
+
+  <script src="config.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
