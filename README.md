@@ -27,7 +27,7 @@ Derleme adımı yoktur. Dosyaları olduğu gibi herhangi bir statik sunucuya yü
 
 1. <https://developer.spotify.com/dashboard> → **Create app**
 2. **Redirect URI** olarak sayfanın tam adresini girin. Sondaki `/` dahil birebir aynı olmalı:
-   - Canlı: `https://internetsihirbazi.com/derlem/`
+   - Canlı: `https://www.internetsihirbazi.com/derlem/`
    - Yerel test: `http://127.0.0.1:8000/` (Spotify `localhost` kabul etmiyor, `127.0.0.1` kullanın)
 3. API olarak **Web API**'yi seçin.
 4. **Client ID**'yi `config.js` içindeki `spotifyClientId` alanına yazın.
@@ -39,7 +39,7 @@ Derleme adımı yoktur. Dosyaları olduğu gibi herhangi bir statik sunucuya yü
 1. <https://console.cloud.google.com/> → yeni proje → **YouTube Data API v3**'ü etkinleştirin.
 2. **OAuth consent screen**'i yapılandırın. Test aşamasında kendi Google hesabınızı *test user* olarak ekleyin.
 3. **Credentials → Create credentials → OAuth client ID → Web application**
-   - *Authorized JavaScript origins*: `https://internetsihirbazi.com` (yerel test için `http://127.0.0.1:8000`)
+   - *Authorized JavaScript origins*: `https://www.internetsihirbazi.com` (yerel test için `http://127.0.0.1:8000`)
 4. Client ID'yi `config.js` içindeki `googleClientId` alanına yazın.
 
 **Kota notu:** YouTube Data API'nin günlük varsayılan kotası 10.000 birimdir. Bir arama 100, listeye bir ekleme 50 birim harcar. Bu da günde yaklaşık **65 şarkı** eder. Derlem ilerlemeyi tarayıcıda saklar; kota dolunca ertesi gün aynı düğmeyle kaldığı yerden devam edersiniz. Daha yüksek kota için Google'a başvurabilirsiniz.
@@ -47,10 +47,17 @@ Derleme adımı yoktur. Dosyaları olduğu gibi herhangi bir statik sunucuya yü
 ### 3. Yayınlama: internetsihirbazi.com/derlem
 
 1. `index.html`, `style.css`, `app.js`, `config.js` dosyalarını sunucudaki `derlem/` klasörüne yükleyin (FTP, cPanel Dosya Yöneticisi vb.).
-2. Adresin `https://internetsihirbazi.com/derlem/` olarak açıldığını kontrol edin. Spotify'daki Redirect URI ile aynı olmalı.
-3. Kullanıcılar adresi sonunda `/` olmadan açabiliyorsa `config.js` içinde `redirectUri: "https://internetsihirbazi.com/derlem/"` değerini açıkça yazın.
+2. Adresin `https://www.internetsihirbazi.com/derlem/` olarak açıldığını kontrol edin. Spotify'daki Redirect URI ile aynı olmalı.
+3. Kullanıcılar adresi sonunda `/` olmadan açabiliyorsa `config.js` içinde `redirectUri: "https://www.internetsihirbazi.com/derlem/"` değerini açıkça yazın.
 
 HTTPS zorunludur (Spotify ve Google yönlendirmeleri için).
+
+**Ana site tek sayfalık bir uygulamaysa (SPA):** `internetsihirbazi.com` bilinmeyen her adrese kendi `index.html` dosyasını döndürüyor. `derlem/` klasörü yüklendikten sonra hâlâ ana site açılıyorsa, kök dizindeki `.htaccess` dosyasında yönlendirme kuralının mevcut dosya ve klasörleri atladığından emin olun. Atlamıyorsa kuralların en üstüne şunu ekleyin:
+
+```apache
+RewriteEngine On
+RewriteRule ^derlem(/.*)?$ - [L]
+```
 
 ## Yerel test
 

@@ -8,7 +8,7 @@ window.DERLEM_CONFIG = {
   // Boş bırakılırsa YouTube'a aktarma özelliği gizlenir.
   googleClientId: "",
 
-  // Boş bırakılırsa sayfanın kendi adresi kullanılır, örn. https://internetsihirbazi.com/derlem/
+  // Boş bırakılırsa sayfanın kendi adresi kullanılır, örn. https://www.internetsihirbazi.com/derlem/
   // Spotify panelinde Redirect URI olarak birebir aynı adresi kaydedin.
   redirectUri: "",
 };
