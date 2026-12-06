@@ -15,7 +15,10 @@ Derlem müzik dosyası indirmez. Yalnızca liste bilgilerini dışa aktarır ve 
 | Dosya | Açıklama |
 | --- | --- |
 | `index.html` | Sayfa |
-| `style.css` | Görünüm (açık/koyu tema) |
+| `style.css` | internetsihirbazi.com ortak tasarımı (Denk: siyah zemin, Inter, cam kartlar) |
+| `derlem.css` | Derlem'e özel stiller |
+| `site.js` | Açık/koyu tema düğmesi (ana siteyle aynı `theme` tercihi) |
+| `icon.svg` | Simge |
 | `app.js` | Spotify, dışa aktarma ve YouTube mantığı |
 | `config.js` | Client ID'ler ve yönlendirme adresi |
 
@@ -46,7 +49,7 @@ Derleme adımı yoktur. Dosyaları olduğu gibi herhangi bir statik sunucuya yü
 
 ### 3. Yayınlama: internetsihirbazi.com/derlem
 
-1. `index.html`, `style.css`, `app.js`, `config.js` dosyalarını sunucudaki `derlem/` klasörüne yükleyin (FTP, cPanel Dosya Yöneticisi vb.).
+1. `index.html`, `style.css`, `derlem.css`, `site.js`, `icon.svg`, `app.js`, `config.js` dosyalarını sunucudaki `derlem/` klasörüne yükleyin (FTP, cPanel Dosya Yöneticisi vb.).
 2. Adresin `https://www.internetsihirbazi.com/derlem/` olarak açıldığını kontrol edin. Spotify'daki Redirect URI ile aynı olmalı.
 3. Kullanıcılar adresi sonunda `/` olmadan açabiliyorsa `config.js` içinde `redirectUri: "https://www.internetsihirbazi.com/derlem/"` değerini açıkça yazın.
 

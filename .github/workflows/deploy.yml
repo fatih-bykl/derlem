@@ -35,10 +35,10 @@ jobs:
           REDIRECT_URI: ${{ vars.REDIRECT_URI }}
         run: |
           mkdir dist
-          cp index.html style.css app.js config.js dist/
+          cp index.html style.css derlem.css site.js icon.svg app.js config.js dist/
           # Tarayıcı önbelleğini aşmak için her yüklemede sürüm eki
           V="${GITHUB_RUN_ID}"
-          sed -i -E "s#(href|src)=\"(style\.css|config\.js|app\.js)\"#\1=\"\2?v=${V}\"#g" dist/index.html
+          sed -i -E "s#(href|src)=\"(style\.css|derlem\.css|site\.js|config\.js|app\.js)\"#\1=\"\2?v=${V}\"#g" dist/index.html
           grep -E 'style\.css|config\.js|app\.js' dist/index.html
           # Client ID'ler gizli değildir; repo değişkeni (Variables) olarak tanımlıysa config.js'e yazılır.
           python3 - <<'PY'

@@ -1,0 +1,270 @@
+/* Derlem sayfasına özel ekler. Temel tasarım internetsihirbazi.com ortak style.css'ten (Denk) gelir. */
+
+[hidden] { display: none !important; }
+
+button.dl-btn { border: 0; cursor: pointer; font-family: inherit; }
+button.btn { font-family: inherit; }
+.btn:disabled { opacity: 0.45; cursor: default; transform: none; }
+
+.muted { color: var(--text-3); font-size: 0.88rem; font-weight: 600; }
+
+.status { min-height: 1.4em; margin-top: 14px; color: var(--text-2); font-size: 0.9rem; }
+.status:empty { min-height: 0; margin-top: 0; }
+.status.error { color: #f87171; }
+html.light .status.error { color: #b91c1c; }
+
+.notice { margin-top: 16px; padding: 24px; }
+.notice h2 { margin: 0 0 6px; font-size: 1.2rem; }
+.notice p { margin: 0; color: var(--text-2); }
+
+/* ---------------------------------------------------------------- Üst çubuk: kullanıcı */
+
+.user-chip {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 4px 4px 4px 4px;
+  border-radius: 9999px;
+  border: 1px solid var(--border);
+  background: var(--bg-inset);
+}
+
+.user-chip .icon-btn { width: 32px; height: 32px; border: 0; background: transparent; }
+.user-chip .icon-btn svg { width: 16px; height: 16px; }
+
+.avatar {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 9999px;
+  background: linear-gradient(135deg, #34d399, #3b82f6);
+  color: #fff;
+  font-weight: 800;
+  font-size: 0.85rem;
+}
+
+.user-name {
+  max-width: 140px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-weight: 700;
+  font-size: 0.875rem;
+}
+
+@media (max-width: 480px) {
+  .user-name { display: none; }
+}
+
+/* ---------------------------------------------------------------- Giriş görseli */
+
+.hero-icon { box-shadow: 0 12px 30px -10px rgba(52, 211, 153, 0.6); }
+
+.hero .status { margin-top: 14px; }
+
+.hero-visual { padding-bottom: 32px; }
+
+@media (min-width: 900px) {
+  .hero-visual { padding-bottom: 56px; }
+}
+
+.mock {
+  padding: 16px;
+  box-shadow: var(--shadow);
+  transform: rotate(-1.5deg);
+}
+
+.mock-head {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 0 4px 12px;
+  border-bottom: 1px solid var(--border);
+}
+
+.mock-head .dot { width: 10px; height: 10px; border-radius: 50%; background: var(--border-strong); }
+.mock-head b { margin-left: 8px; font-size: 0.9rem; }
+
+.mock-list { list-style: none; margin: 8px 0 0; padding: 0; }
+
+.mock-list li {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 6px;
+  border-radius: 12px;
+}
+
+.mock-list li + li { border-top: 1px solid var(--border); }
+.mock-list b { display: block; font-size: 0.92rem; }
+.mock-list i { display: block; font-style: normal; color: var(--text-3); font-size: 0.8rem; }
+
+.mock-check {
+  flex: none;
+  width: 18px;
+  height: 18px;
+  border-radius: 6px;
+  border: 2px solid var(--border-strong);
+}
+
+.mock-check.on {
+  border-color: var(--green);
+  background: var(--green) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 6 9 17l-5-5'/%3E%3C/svg%3E") center / 12px no-repeat;
+}
+
+.mock-cover {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+  color: #fff;
+}
+
+.mock-cover svg { width: 18px; height: 18px; fill: #fff; }
+.g1 { background: linear-gradient(135deg, #6366f1, #a5b4fc); }
+.g2 { background: linear-gradient(135deg, #f59e0b, #f43f5e); }
+.g3 { background: linear-gradient(135deg, #14b8a6, #3b82f6); }
+.g4 { background: linear-gradient(135deg, #a855f7, #ec4899); }
+
+.mock-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+
+.mock-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  border-radius: 9999px;
+  background: var(--bg-inset);
+  border: 1px solid var(--border);
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+
+.mock-chip svg { width: 14px; height: 14px; }
+.mock-chip.yt { background: var(--red); border-color: var(--red); color: #fff; }
+
+/* ---------------------------------------------------------------- Uygulama kartı */
+
+.app { margin-top: 16px; padding: 24px 20px; }
+
+@media (min-width: 768px) {
+  .app { padding: 32px; }
+}
+
+.app-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.app-head h2 {
+  margin: 0;
+  font-size: clamp(1.6rem, 3.6vw, 2.2rem);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+}
+
+.app-tools { display: flex; flex-wrap: wrap; gap: 10px; }
+
+@media (max-width: 480px) {
+  .app-tools { width: 100%; }
+  .app-tools .btn { flex: 1 1 0; padding: 0 12px; }
+}
+
+.app-bar {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-top: 24px;
+  padding: 12px 16px;
+  border-radius: 14px;
+  background: var(--bg-inset);
+  border: 1px solid var(--border);
+}
+
+.check { display: inline-flex; align-items: center; gap: 10px; font-weight: 700; cursor: pointer; }
+
+.check input,
+.pick {
+  flex: none;
+  width: 18px;
+  height: 18px;
+  margin: 0;
+  accent-color: var(--green);
+  cursor: pointer;
+}
+
+.pl-list { list-style: none; margin: 12px 0 0; padding: 0; }
+
+.pl-list li {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 10px 12px;
+  border-radius: 14px;
+  transition: background 0.2s;
+}
+
+.pl-list li:hover { background: var(--bg-inset); }
+.pl-list li + li { border-top: 1px solid var(--border); }
+
+.cover {
+  flex: none;
+  width: 52px;
+  height: 52px;
+  border-radius: 10px;
+  object-fit: cover;
+  background: linear-gradient(135deg, #14b8a6, #3b82f6);
+}
+
+.cover.liked { background: linear-gradient(135deg, #6366f1, #a5b4fc); display: grid; place-items: center; }
+.cover.liked svg { width: 22px; height: 22px; color: #fff; fill: #fff; }
+
+.meta-pl { flex: 1; min-width: 0; }
+.meta-pl strong { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 700; }
+.meta-pl span { color: var(--text-3); font-size: 0.85rem; }
+
+.open-btn {
+  flex: none;
+  min-height: 38px;
+  padding: 0 14px;
+  border-radius: 12px;
+  font-size: 0.85rem;
+}
+
+/* ---------------------------------------------------------------- Liste penceresi */
+
+dialog {
+  width: min(780px, calc(100vw - 32px));
+  max-height: calc(100vh - 64px);
+  padding: 24px;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius);
+  background: var(--bg-surface);
+  color: var(--text);
+  box-shadow: var(--shadow);
+}
+
+dialog::backdrop { background: rgba(0, 0, 0, 0.6); backdrop-filter: blur(4px); }
+
+.dialog-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.dialog-head h2 { margin: 0; font-size: 1.4rem; font-weight: 800; letter-spacing: -0.02em; }
+
+.dialog-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px; }
+.dialog-actions:empty { display: none; }
+.dialog-actions .yt-btn { background: var(--red); color: #fff; }
+.dialog-actions .yt-btn:hover:not(:disabled) { background: var(--red-hover); }
+
+.tracks { margin: 16px 0 0; padding-left: 2em; color: var(--text-3); }
+.tracks li { padding: 8px 0; border-top: 1px solid var(--border); font-size: 0.92rem; color: var(--text); }
+.tracks li:first-child { border-top: 0; }
+.tracks .artist { color: var(--text-2); }
+.tracks a { margin-left: 8px; font-size: 0.8rem; font-weight: 700; white-space: nowrap; }
+.tracks .yt-ok { color: var(--green); }
+.tracks .yt-miss { margin-left: 8px; color: #f87171; font-size: 0.8rem; font-weight: 700; }

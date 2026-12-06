@@ -1,73 +1,368 @@
 <!doctype html>
-<html lang="tr">
+<html lang="tr" class="dark">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Derlem</title>
-  <meta name="description" content="Spotify çalma listelerinizi yedekleyin, dışa aktarın ve YouTube'a taşıyın.">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Derlem – Spotify listelerini yedekle ve YouTube'a taşı | İnternet Sihirbazı</title>
+  <meta name="description" content="Derlem: Spotify çalma listelerini ve beğenilen şarkılarını JSON/CSV olarak yedekle, YouTube hesabında yeniden oluştur. Ücretsiz, açık kaynak, tamamen tarayıcında çalışır.">
+  <meta name="theme-color" content="#09090b">
+  <link rel="canonical" href="https://www.internetsihirbazi.com/derlem/">
+  <link rel="icon" type="image/svg+xml" href="icon.svg">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="tr_TR">
+  <meta property="og:site_name" content="İnternet Sihirbazı">
+  <meta property="og:title" content="Derlem – Spotify listelerini yedekle ve YouTube'a taşı">
+  <meta property="og:description" content="Çalma listelerini JSON/CSV olarak indir ya da YouTube'da yeniden oluştur. Veriler yalnızca tarayıcında işlenir.">
+  <meta property="og:url" content="https://www.internetsihirbazi.com/derlem/">
+  <script>
+    // Ana siteyle aynı tema tercihi ("theme": "dark" | "light"); varsayılan koyu.
+    try {
+      if (localStorage.getItem('theme') === 'light') {
+        document.documentElement.className = 'light';
+      }
+    } catch (e) {}
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="derlem.css">
 </head>
 <body>
-  <header class="top">
-    <div class="wrap top-inner">
-      <div class="brand">
-        <span class="logo" aria-hidden="true">◆</span>
-        <span>Derlem</span>
+
+<!-- Simgeler (Lucide çizgi simgeleri) -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="i-download" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V3"/><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/></symbol>
+    <symbol id="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></symbol>
+    <symbol id="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></symbol>
+    <symbol id="i-github" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.480-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.4 5.4 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></symbol>
+    <symbol id="i-lock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="11" x="3" y="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></symbol>
+    <symbol id="i-refresh" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.740-2.74L3 16"/><path d="M8 16H3v5"/></symbol>
+    <symbol id="i-login" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"/><path d="m10 17 5-5-5-5"/><path d="M15 12H3"/></symbol>
+    <symbol id="i-logout" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="m16 17 5-5-5-5"/><path d="M21 12H9"/></symbol>
+    <symbol id="i-music" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></symbol>
+    <symbol id="i-list" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15V6"/><path d="M18.5 18a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5Z"/><path d="M12 12H3"/><path d="M16 6H3"/><path d="M12 18H3"/></symbol>
+    <symbol id="i-youtube" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 17a24.12 24.12 0 0 1 0-10 2 2 0 0 1 1.4-1.4 49.56 49.56 0 0 1 16.2 0A2 2 0 0 1 21.5 7a24.12 24.12 0 0 1 0 10 2 2 0 0 1-1.4 1.4 49.55 49.55 0 0 1-16.2 0A2 2 0 0 1 2.5 17"/><path d="m10 15 5-3-5-3z"/></symbol>
+    <symbol id="i-file" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M10 9H8"/><path d="M16 13H8"/><path d="M16 17H8"/></symbol>
+    <symbol id="i-heart" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></symbol>
+    <symbol id="i-table" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M3 9h18"/><path d="M3 15h18"/><path d="M12 3v18"/></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></symbol>
+  </defs>
+</svg>
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="/" aria-label="İnternet Sihirbazı ana sayfa">
+      <span class="logo-pill" aria-hidden="true"></span>
+      <span>İnternet Sihirbazı</span>
+    </a>
+    <span class="crumb" aria-hidden="true">/ <b>Derlem</b></span>
+    <nav class="nav" aria-label="Sayfa bölümleri">
+      <a href="#ozellikler">Özellikler</a>
+      <a href="#nasil">Nasıl çalışır</a>
+      <a href="#gizlilik">Gizlilik</a>
+      <a href="#sss">SSS</a>
+    </nav>
+    <div class="header-actions">
+      <button class="icon-btn" type="button" id="theme-toggle" aria-label="Açık/koyu tema">
+        <svg class="theme-sun"><use href="#i-sun"/></svg>
+        <svg class="theme-moon"><use href="#i-moon"/></svg>
+      </button>
+      <div id="user" class="user-chip" hidden>
+        <span class="avatar" id="user-initial" aria-hidden="true"></span>
+        <span class="user-name" id="user-name"></span>
+        <button class="icon-btn" type="button" id="logout" aria-label="Çıkış yap" title="Çıkış yap">
+          <svg><use href="#i-logout"/></svg>
+        </button>
       </div>
-      <div id="user" class="user" hidden>
-        <span id="user-name"></span>
-        <button id="logout" class="btn ghost small" type="button">Çıkış</button>
-      </div>
+      <button class="dl-btn js-login" type="button" id="login-top" aria-label="Spotify ile giriş yap">
+        <svg><use href="#i-login"/></svg><span>Spotify ile giriş</span>
+      </button>
     </div>
-  </header>
+  </div>
+</header>
 
-  <main class="wrap">
-    <section id="config-missing" class="card notice" hidden>
-      <h2>Kurulum gerekli</h2>
-      <p><code>config.js</code> dosyasına Spotify <strong>Client ID</strong> değerini girin. Ayrıntılar README dosyasında.</p>
-    </section>
+<main class="wrap">
 
-    <section id="welcome" class="hero" hidden>
-      <h1>Çalma listeleriniz, sizin elinizde.</h1>
-      <p class="lead">Spotify hesabınızla giriş yapın. Bütün listelerinizi JSON veya CSV olarak yedekleyin, isterseniz YouTube hesabınızda aynı listeleri oluşturun.</p>
-      <button id="login" class="btn primary" type="button">Spotify ile giriş yap</button>
+  <section id="config-missing" class="card notice" hidden>
+    <h2>Kurulum gerekli</h2>
+    <p><code>config.js</code> dosyasına Spotify <strong>Client ID</strong> değerini girin. Ayrıntılar README dosyasında.</p>
+  </section>
+
+  <!-- Giriş yapılmamışken -->
+  <section id="welcome" class="hero card" aria-labelledby="baslik">
+    <div>
+      <img class="hero-icon" src="icon.svg" width="72" height="72" alt="Derlem simgesi">
+      <span class="pill">Web uygulaması · Ücretsiz · Açık kaynak</span>
+      <h1 id="baslik">Derlem</h1>
+      <p class="lead">Spotify çalma listelerin, senin elinde. Yedekle, dışa aktar, YouTube'a taşı.</p>
+      <p class="desc">Spotify hesabınla giriş yap; bütün listelerini ve beğenilen şarkılarını tek ekranda gör.
+        İstediklerini JSON ya da CSV dosyası olarak indir, istersen YouTube hesabında aynı listeyi kendiliğinden oluştur.
+        Her şey tarayıcında olur, hiçbir sunucuya veri gitmez.</p>
+      <div class="hero-actions">
+        <button class="btn btn-primary js-login" type="button">
+          <svg><use href="#i-login"/></svg>Spotify ile giriş yap
+        </button>
+        <a class="btn btn-ghost" href="#nasil">
+          <svg><use href="#i-arrow"/></svg>Nasıl çalışır
+        </a>
+      </div>
       <div id="welcome-status" class="status" role="status" aria-live="polite"></div>
-      <p class="fine">Veriler yalnızca tarayıcınızda işlenir; herhangi bir sunucuya gönderilmez. Müzik dosyası indirilmez.</p>
-    </section>
-
-    <section id="app" hidden>
-      <div class="toolbar">
-        <label class="check">
-          <input type="checkbox" id="select-all">
-          <span>Tümünü seç</span>
-        </label>
-        <span id="count" class="muted"></span>
-        <div class="spacer"></div>
-        <button id="export-json" class="btn" type="button" disabled>JSON indir</button>
-        <button id="export-csv" class="btn" type="button" disabled>CSV indir</button>
-      </div>
-
-      <div id="status" class="status" role="status" aria-live="polite"></div>
-
-      <ul id="playlists" class="list"></ul>
-    </section>
-  </main>
-
-  <dialog id="detail">
-    <div class="dialog-head">
-      <h2 id="detail-title"></h2>
-      <button class="btn ghost small" type="button" data-close>Kapat</button>
+      <ul class="meta">
+        <li><svg><use href="#i-check"/></svg>Kurulum yok</li>
+        <li><svg><use href="#i-check"/></svg>Şifren bize gelmez</li>
+        <li><svg><use href="#i-check"/></svg>Müzik dosyası indirmez</li>
+        <li><svg><use href="#i-check"/></svg>Açık kaynak (MIT)</li>
+      </ul>
     </div>
-    <div id="detail-actions" class="dialog-actions"></div>
-    <div id="detail-progress" class="status"></div>
-    <ol id="detail-tracks" class="tracks"></ol>
-  </dialog>
+    <div class="hero-visual" aria-hidden="true">
+      <div class="mock card">
+        <div class="mock-head">
+          <span class="dot"></span><span class="dot"></span><span class="dot"></span>
+          <b>Listelerim</b>
+        </div>
+        <ul class="mock-list">
+          <li><span class="mock-check on"></span><span class="mock-cover g1"><svg><use href="#i-heart"/></svg></span><span><b>Beğenilen Şarkılar</b><i>412 şarkı</i></span></li>
+          <li><span class="mock-check on"></span><span class="mock-cover g2"></span><span><b>Yol Şarkıları</b><i>86 şarkı</i></span></li>
+          <li><span class="mock-check on"></span><span class="mock-cover g3"></span><span><b>Odaklan</b><i>54 şarkı</i></span></li>
+          <li><span class="mock-check"></span><span class="mock-cover g4"></span><span><b>Pazar Sabahı</b><i>31 şarkı</i></span></li>
+        </ul>
+        <div class="mock-actions">
+          <span class="mock-chip"><svg><use href="#i-file"/></svg>JSON</span>
+          <span class="mock-chip"><svg><use href="#i-table"/></svg>CSV</span>
+          <span class="mock-chip yt"><svg><use href="#i-youtube"/></svg>YouTube'a aktar</span>
+        </div>
+      </div>
+    </div>
+  </section>
 
-  <footer class="wrap foot">
-    <a href="https://github.com/fatih-bykl/derlem">GitHub</a>
-  </footer>
+  <!-- Giriş yapılmışken -->
+  <section id="app" class="app card" hidden aria-labelledby="app-baslik">
+    <div class="app-head">
+      <div>
+        <p class="eyebrow">Spotify hesabın</p>
+        <h2 id="app-baslik">Listelerim</h2>
+      </div>
+      <div class="app-tools">
+        <button id="export-json" class="btn btn-ghost" type="button" disabled><svg><use href="#i-file"/></svg>JSON indir</button>
+        <button id="export-csv" class="btn btn-primary" type="button" disabled><svg><use href="#i-table"/></svg>CSV indir</button>
+      </div>
+    </div>
+    <div class="app-bar">
+      <label class="check">
+        <input type="checkbox" id="select-all">
+        <span>Tümünü seç</span>
+      </label>
+      <span id="count" class="muted"></span>
+    </div>
+    <div id="status" class="status" role="status" aria-live="polite"></div>
+    <ul id="playlists" class="pl-list"></ul>
+  </section>
 
-  <script src="config.js"></script>
-  <script src="app.js"></script>
+  <section class="summary card" aria-label="Kısaca Derlem">
+    <div class="summary-item">
+      <svg><use href="#i-file"/></svg>
+      <div><b>JSON ve CSV yedek</b><span>Şarkı, sanatçı, albüm, süre, ISRC ve bağlantılar.</span></div>
+    </div>
+    <div class="summary-item">
+      <svg><use href="#i-youtube"/></svg>
+      <div><b>YouTube'a taşı</b><span>Listeyi YouTube hesabında özel liste olarak kurar.</span></div>
+    </div>
+    <div class="summary-item">
+      <svg><use href="#i-heart"/></svg>
+      <div><b>Beğenilenler dahil</b><span>Kendi listelerin, takip ettiklerin ve beğendiklerin.</span></div>
+    </div>
+    <div class="summary-item">
+      <svg><use href="#i-lock"/></svg>
+      <div><b>Tarayıcında çalışır</b><span>Sunucu yok, hesap yok, takip yok.</span></div>
+    </div>
+  </section>
+
+  <section class="section" id="ozellikler" aria-labelledby="ozellikler-baslik">
+    <div class="section-head">
+      <p class="eyebrow">Özellikler</p>
+      <h2 id="ozellikler-baslik">Listelerin üzerinde tam kontrol</h2>
+      <p>Yıllardır biriktirdiğin listeler bir uygulamanın içinde kilitli kalmasın.</p>
+    </div>
+    <div class="features">
+      <article class="feature card">
+        <div class="feature-icon c-green"><svg><use href="#i-list"/></svg></div>
+        <h3>Bütün listeler tek ekranda</h3>
+        <p>Giriş yapınca listelerin kapak ve şarkı sayısıyla gelir.</p>
+        <ul>
+          <li>Kendi listelerin ve takip ettiklerin</li>
+          <li>Ortak (collaborative) listeler</li>
+          <li>Beğenilen Şarkılar ayrı bir liste olarak</li>
+        </ul>
+      </article>
+      <article class="feature card">
+        <div class="feature-icon c-blue"><svg><use href="#i-file"/></svg></div>
+        <h3>JSON olarak yedekle</h3>
+        <p>Seçtiğin listeler tek dosyada, eksiksiz bilgiyle.</p>
+        <ul>
+          <li>Şarkı, sanatçılar, albüm, süre</li>
+          <li>ISRC kodu: her kaydın evrensel kimliği</li>
+          <li>Başka araçlara ve programlara uygun</li>
+        </ul>
+      </article>
+      <article class="feature card">
+        <div class="feature-icon c-amber"><svg><use href="#i-table"/></svg></div>
+        <h3>CSV ile Excel'de aç</h3>
+        <p>Türkçe karakterler bozulmadan Excel ve E-Tablolar'da açılır.</p>
+        <ul>
+          <li>Her satırda Spotify ve YouTube arama bağlantısı</li>
+          <li>TuneMyMusic, Soundiiz gibi taşıma servislerine yüklenebilir</li>
+        </ul>
+      </article>
+      <article class="feature card">
+        <div class="feature-icon c-rose"><svg><use href="#i-youtube"/></svg></div>
+        <h3>YouTube'a aktar</h3>
+        <p>Listeyi YouTube hesabında yeniden oluşturur.</p>
+        <ul>
+          <li>Her şarkı aranır, en uygun video listeye eklenir</li>
+          <li>Liste özel (private) olarak oluşturulur</li>
+          <li>Bulunamayan şarkılar ayrıca işaretlenir</li>
+        </ul>
+      </article>
+      <article class="feature card">
+        <div class="feature-icon c-purple"><svg><use href="#i-refresh"/></svg></div>
+        <h3>Kaldığı yerden devam</h3>
+        <p>YouTube'un günlük kotası dolarsa ilerleme kaybolmaz.</p>
+        <ul>
+          <li>Hangi şarkıların eklendiği tarayıcında saklanır</li>
+          <li>Ertesi gün aynı düğme kaldığı yerden sürdürür</li>
+        </ul>
+      </article>
+      <article class="feature card">
+        <div class="feature-icon c-teal"><svg><use href="#i-music"/></svg></div>
+        <h3>Şarkı şarkı göz at</h3>
+        <p>Bir listeyi açınca bütün şarkıları sırasıyla görürsün.</p>
+        <ul>
+          <li>Her şarkı için "YouTube'da ara" bağlantısı</li>
+          <li>Aktarılanlar ✓ ile işaretli, videoya tek tık</li>
+        </ul>
+      </article>
+    </div>
+  </section>
+
+  <section class="section" id="nasil" aria-labelledby="nasil-baslik">
+    <div class="section-head">
+      <p class="eyebrow">Nasıl çalışır</p>
+      <h2 id="nasil-baslik">Üç adımda listelerin elinde</h2>
+    </div>
+    <div class="steps">
+      <div class="step card">
+        <h3>Spotify ile giriş yap</h3>
+        <p>Spotify'ın kendi giriş sayfası açılır. Şifreni Spotify'a girersin; Derlem yalnızca listelerini okuma izni alır.</p>
+      </div>
+      <div class="step card">
+        <h3>Listelerini seç</h3>
+        <p>İstediklerini işaretle ya da "Tümünü seç" de. Bir listeyi açıp içindeki şarkılara da göz atabilirsin.</p>
+      </div>
+      <div class="step card">
+        <h3>İndir ya da taşı</h3>
+        <p>JSON veya CSV olarak bilgisayarına indir. YouTube'a taşımak için listeyi açıp "YouTube'a aktar"a bas.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="gizlilik">
+    <div class="privacy-band card">
+      <div>
+        <h2>Verilerin yine senin</h2>
+        <p>Derlem'in sunucusu yoktur. Spotify ve YouTube ile doğrudan senin tarayıcın konuşur; listelerin, şarkıların ve
+          erişim anahtarların hiçbir yere gönderilmez, yalnızca bu tarayıcıda tutulur. Çıkış yaptığında Spotify oturumu silinir.
+          İzinleri dilediğin zaman Spotify ve Google hesap ayarlarından geri alabilirsin.</p>
+        <ul class="checks">
+          <li><svg><use href="#i-check"/></svg>Sunucuya veri gitmez</li>
+          <li><svg><use href="#i-check"/></svg>Yalnızca okuma izni</li>
+          <li><svg><use href="#i-check"/></svg>Reklam ve takip yok</li>
+          <li><svg><use href="#i-check"/></svg>Kaynak kodu açık</li>
+        </ul>
+      </div>
+      <a class="btn btn-ghost" href="https://github.com/fatih-bykl/derlem"><svg><use href="#i-github"/></svg>Kaynak kodu</a>
+    </div>
+  </section>
+
+  <section class="section" id="sss" aria-labelledby="sss-baslik">
+    <div class="section-head">
+      <p class="eyebrow">SSS</p>
+      <h2 id="sss-baslik">Sık sorulan sorular</h2>
+    </div>
+    <div class="faq">
+      <details class="card">
+        <summary>Derlem ücretli mi?</summary>
+        <p>Hayır. Tamamen ücretsiz ve açık kaynaktır; reklam, üyelik ya da abonelik yoktur.</p>
+      </details>
+      <details class="card">
+        <summary>Şarkıları MP3 olarak indiriyor mu?</summary>
+        <p>Hayır. Derlem müzik dosyası indirmez; listelerinin bilgilerini (şarkı, sanatçı, albüm vb.) dışa aktarır ve
+          YouTube'da aynı listeyi kurar. Çevrimdışı dinlemek için Spotify Premium'un kendi indirme özelliğini kullanabilirsin.</p>
+      </details>
+      <details class="card">
+        <summary>Spotify şifrem Derlem'e gidiyor mu?</summary>
+        <p>Hayır. Giriş Spotify'ın kendi sayfasında yapılır. Derlem yalnızca Spotify'ın verdiği, listeleri okumaya yarayan
+          geçici bir anahtar alır; bu anahtar da yalnızca senin tarayıcında saklanır.</p>
+      </details>
+      <details class="card">
+        <summary>YouTube'a bir seferde kaç şarkı aktarılabilir?</summary>
+        <p>YouTube'un ücretsiz günlük kotası yaklaşık 65 şarkıya yeter. Kota dolunca Derlem durur ve ilerlemeyi kaydeder;
+          ertesi gün aynı listeyi açıp düğmeye bastığında kaldığı yerden devam eder.</p>
+      </details>
+      <details class="card">
+        <summary>Google "bu uygulama doğrulanmadı" uyarısı veriyor, güvenli mi?</summary>
+        <p>Derlem henüz Google doğrulamasından geçmediği için bu uyarı görünür. Devam etmek için "Gelişmiş" bağlantısına
+          tıklaman yeterli. Derlem yalnızca YouTube'da liste oluşturmak ve listeye video eklemek için izin ister.</p>
+      </details>
+      <details class="card">
+        <summary>Giriş yapamıyorum, ne yapmalıyım?</summary>
+        <p>Derlem şu an Spotify'ın geliştirme modunda; yalnızca erişim verilmiş hesaplar giriş yapabilir. Erişim istemek için
+          <a href="mailto:admin@internetsihirbazi.com">admin@internetsihirbazi.com</a> adresine Spotify e-posta adresini yaz.</p>
+      </details>
+      <details class="card">
+        <summary>Spotify iznini nasıl geri alırım?</summary>
+        <p>Spotify'da Hesap → Uygulamalar sayfasından Derlem'in erişimini kaldırabilirsin. YouTube izni için Google
+          Hesabı → Güvenlik → Üçüncü taraf erişimi sayfasını kullan.</p>
+      </details>
+    </div>
+  </section>
+
+</main>
+
+<dialog id="detail">
+  <div class="dialog-head">
+    <h2 id="detail-title"></h2>
+    <button class="icon-btn" type="button" data-close aria-label="Kapat"><svg><use href="#i-x"/></svg></button>
+  </div>
+  <div id="detail-actions" class="dialog-actions"></div>
+  <div id="detail-progress" class="status"></div>
+  <ol id="detail-tracks" class="tracks"></ol>
+</dialog>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div>
+      <a class="brand" href="/">
+        <span class="logo-pill" aria-hidden="true"></span>
+        <span>İnternet Sihirbazı</span>
+      </a>
+      <p>Derlem · © 2026 İnternet Sihirbazı</p>
+    </div>
+    <nav class="footer-links" aria-label="Alt bağlantılar">
+      <a href="/">Ana sayfa</a>
+      <a href="https://github.com/fatih-bykl/derlem">Kaynak kodu</a>
+      <a href="https://github.com/fatih-bykl/derlem/issues">Hata bildir</a>
+      <a href="mailto:admin@internetsihirbazi.com">İletişim</a>
+    </nav>
+  </div>
+</footer>
+
+<script src="site.js" defer></script>
+<script src="config.js"></script>
+<script src="app.js"></script>
 </body>
 </html>

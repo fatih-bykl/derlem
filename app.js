@@ -129,7 +129,9 @@
   async function loadPlaylists() {
     setStatus("Listeler yükleniyor…");
     const me = await sp("/me");
-    $("user-name").textContent = me.display_name || me.id;
+    const display = me.display_name || me.id;
+    $("user-name").textContent = display;
+    $("user-initial").textContent = (display || "?").trim().charAt(0).toLocaleUpperCase("tr");
 
     const liked = await sp("/me/tracks?limit=1");
     const lists = [{ id: LIKED_ID, name: "Beğenilen Şarkılar", owner: me.display_name || me.id, image: null, total: liked.total }];
@@ -401,11 +403,15 @@
         cover.src = p.image;
         cover.alt = "";
         cover.loading = "lazy";
-      } else cover = document.createElement("div");
-      cover.className = "cover";
+        cover.className = "cover";
+      } else {
+        cover = document.createElement("div");
+        cover.className = p.id === LIKED_ID ? "cover liked" : "cover";
+        if (p.id === LIKED_ID) cover.innerHTML = '<svg aria-hidden="true"><use href="#i-heart"/></svg>';
+      }
 
       const meta = document.createElement("div");
-      meta.className = "meta";
+      meta.className = "meta-pl";
       const strong = document.createElement("strong");
       strong.textContent = p.name;
       const sub = document.createElement("span");
@@ -413,7 +419,7 @@
       meta.append(strong, sub);
 
       const btn = document.createElement("button");
-      btn.className = "btn small";
+      btn.className = "btn btn-ghost open-btn";
       btn.type = "button";
       btn.textContent = "Aç";
       btn.addEventListener("click", () => openDetail(p));
@@ -482,7 +488,7 @@
     if (CFG.googleClientId) {
       const doneCount = job ? Object.keys(job.done).length : 0;
       const b = document.createElement("button");
-      b.className = "btn primary";
+      b.className = "btn yt-btn";
       b.type = "button";
       b.textContent = doneCount && doneCount < tracks.length ? `YouTube'a aktarmaya devam et (${doneCount}/${tracks.length})` : "YouTube'a aktar";
       b.disabled = !tracks.length || doneCount >= tracks.length;
@@ -492,12 +498,12 @@
           const j = await transferToYouTube(pl, tracks, prog, markTrack);
           if (j?.playlistId) {
             const open = document.createElement("a");
-            open.className = "btn";
+            open.className = "btn btn-ghost";
             open.href = "https://www.youtube.com/playlist?list=" + j.playlistId;
             open.target = "_blank";
             open.rel = "noopener";
             open.textContent = "YouTube listesini aç";
-            actions.querySelector("a.btn")?.remove();
+            actions.querySelector("a.btn-ghost")?.remove();
             actions.append(open);
           }
         } catch (e) {
@@ -510,7 +516,7 @@
       actions.append(b);
       if (job?.playlistId) {
         const open = document.createElement("a");
-        open.className = "btn";
+        open.className = "btn btn-ghost";
         open.href = "https://www.youtube.com/playlist?list=" + job.playlistId;
         open.target = "_blank";
         open.rel = "noopener";
@@ -539,11 +545,17 @@
     $("welcome").hidden = name !== "welcome";
     $("app").hidden = name !== "app";
     $("user").hidden = name !== "app";
+    $("login-top").hidden = name === "app";
   }
 
   // ---------- başlangıç ----------
   async function init() {
-    $("login").addEventListener("click", () => spotifyLogin().catch(onError));
+    document.querySelectorAll(".js-login").forEach((b) =>
+      b.addEventListener("click", () => {
+        if (!CFG.spotifyClientId) return;
+        spotifyLogin().catch(onError);
+      })
+    );
     $("logout").addEventListener("click", () => {
       store.del("derlem.token");
       state.playlists = []; state.tracks.clear(); state.selected.clear();
